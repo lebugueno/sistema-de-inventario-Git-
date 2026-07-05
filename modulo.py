@@ -34,3 +34,29 @@ def validar_vendidos(vendidos):
 
 # ----------------------------------------------
 # FUNCIONES DE VALIDACION
+# ---OPCION 1----
+def stock_categoria(categoria, productos, inventario):
+    total_stock = 0
+    for cod, datos in productos.items():
+        if datos[1].lower() == categoria.lower():
+            total_stock += inventario[cod][0]
+    return total_stock
+
+
+# ---OPCION 2----
+def buscar_precio(precio_min, precio_max, productos, inventario):
+    encontrados = []
+    for cod, datos in productos.items():
+        precio = datos[2]
+        stock = inventario[cod][0]
+        if precio_min <= precio <= precio_max and stock > 0:
+            encontrados.append(f"{datos[0]} -- {cod}")
+
+    encontrados.sort()
+    return encontrados
+
+
+# ---OPCION 3 parte 1----
+def buscar_codigo(codigo, productos):
+    cod = codigo.upper()
+    return cod in productos

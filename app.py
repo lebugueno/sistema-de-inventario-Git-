@@ -56,3 +56,86 @@ while True:
             except ValueError:
                 print("ERROR, los precios deben ser números enteros")
             os.system("pause")
+        case 3:
+            os.system("cls")
+            print("=== ACTUALIZAR PRECIO ===")
+            cod = input("Ingrese el código del producto: ").strip()
+
+            if mo.buscar_codigo(cod, productos):
+                try:
+                    nuevo_p = int(input("Ingrese el nuevo precio: "))
+                    if mo.validar_precio(nuevo_p):
+                        mo.actualizar_precio(cod, nuevo_p, productos)
+                        print("¡Precio actualizado con éxito!")
+                    else:
+                        print("ERROR, El precio debe ser mayor a 0")
+                except ValueError:
+                    print("ERROR, el precio debe ser un número entero")
+            else:
+                print("ERROR, el producto no existe en sistema")
+            os.system("pause")
+
+        case 4:
+            os.system("cls")
+            print("=== AGREGAR PRODUCTO ===")
+
+            while True:
+                cod = input("Código: ").strip()
+                if mo.validar_codigo(cod, productos):
+                    break
+                print(
+                    "Error, el código no puede estar vacío o ya se encuentra registrado."
+                )
+
+            while True:
+                nom = input("Nombre: ").strip()
+                if mo.validar_nombre(nom):
+                    break
+                print("Error, el nombre no puede estar vacío.")
+
+            while True:
+                cat = input("Categoría: ").strip()
+                if mo.validar_categoria(cat):
+                    break
+                print("Error, la categoria no puede estar vacía.")
+
+            while True:
+                try:
+                    prec = int(input("Precio: "))
+                    if mo.validar_precio(prec):
+                        break
+                    print("Error, el precio debe ser mayor a 0")
+                except ValueError:
+                    print("Error, debe ingresar números enteros")
+
+            while True:
+                disp = input("Disponible (s/n): ").strip()
+                if mo.validar_disponible(disp):
+                    break
+                print(""" Error, Solo se permite "s" o "n" """)
+
+            while True:
+                try:
+                    stk = int(input("Stock inicial: "))
+                    if mo.validar_stock(stk):
+                        break
+                    print("Error, stock no puede ser negativo")
+                except ValueError:
+                    print("Error, debe ingresar números enteros")
+
+            while True:
+                try:
+                    ven = int(input("Vendidos: "))
+                    if mo.validar_vendidos(ven):
+                        break
+                    print("Error, la cantidad de ventas no puede ser negativa")
+                except ValueError:
+                    print("Error, debe ingresar números enteros")
+
+            if mo.agregar_producto(
+                cod, nom, cat, prec, disp, stk, ven, productos, inventario
+            ):
+                print(f"""{cod.upper()} fue agregado exitosamente!""")
+            else:
+                print("Error al ingresar producto.")
+            os.system("pause")

@@ -33,7 +33,15 @@ def validar_vendidos(vendidos):
 
 
 # ----------------------------------------------
-# FUNCIONES DE VALIDACION
+# FUNCIONES DE TRANSACCION
+def pedir_opcion():
+    try:
+        op = int(input("Ingrese opción (1-7): "))
+        return op
+    except ValueError:
+        return -1
+
+
 # ---OPCION 1----
 def stock_categoria(categoria, productos, inventario):
     total_stock = 0

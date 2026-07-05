@@ -60,3 +60,49 @@ def buscar_precio(precio_min, precio_max, productos, inventario):
 def buscar_codigo(codigo, productos):
     cod = codigo.upper()
     return cod in productos
+
+
+# ---OPCION 3 parte 2----
+def actualizar_precio(codigo, nuevo_precio, productos):
+    cod = codigo.upper()
+    if cod in productos:
+        productos[cod][2] = nuevo_precio
+        return True
+    return False
+
+
+# ---OPCION 4----
+def agregar_producto(
+    codigo,
+    nombre,
+    categoria,
+    precio,
+    disponible,
+    stock,
+    vendidos,
+    productos,
+    inventario,
+):
+    cod = codigo.upper()
+
+    if cod in productos:
+        return False
+
+    if disponible.lower() == "s":
+        disp = True
+    else:
+        disp = False
+
+    productos[cod] = [nombre, categoria, precio, disp]
+    inventario[cod] = [stock, vendidos]
+    return True
+
+
+# ---OPCION 5----
+def eliminar_producto(codigo, productos, inventario):
+    cod = codigo.upper()
+    if cod in productos:
+        del productos[cod]
+        del inventario[cod]
+        return True
+    return False

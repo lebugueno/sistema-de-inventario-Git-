@@ -7,7 +7,7 @@ def validar_codigo(codigo, productos):
 
 
 def validar_nombre(nombre):
-    # Retorna True si el texto tiene caracteres después de quitar espacios
+    # Retorna True si el texto tiene caracteres al quitar espacios
     return len(nombre.strip()) > 0
 
 
@@ -30,3 +30,7 @@ def validar_stock(stock):
 
 def validar_vendidos(vendidos):
     return vendidos >= 0
+
+
+# ----------------------------------------------
+# FUNCIONES DE VALIDACION

@@ -51,7 +51,6 @@ def buscar_precio(precio_min, precio_max, productos, inventario):
         stock = inventario[cod][0]
         if precio_min <= precio <= precio_max and stock > 0:
             encontrados.append(f"{datos[0]} -- {cod}")
-
     encontrados.sort()
     return encontrados
 
@@ -106,3 +105,20 @@ def eliminar_producto(codigo, productos, inventario):
         del inventario[cod]
         return True
     return False
+
+
+# ---OPCION 6----
+def mostrar_productos(productos, inventario):
+    lista_ordenada = []
+    for cod, datos in productos.items():
+        info = [
+            cod,
+            datos[0],
+            datos[1],
+            datos[2],
+            datos[3],
+            inventario[cod][0],
+            inventario[cod][1],
+        ]
+        lista_ordenada.append(info)
+    return lista_ordenada
